@@ -1,5 +1,6 @@
 import 'package:meter_readings/closures.dart';
 import 'package:meter_readings/data.dart';
+import 'package:meter_readings/formatting.dart';
 import 'package:meter_readings/grouping.dart';
 import 'package:meter_readings/parsing.dart';
 import 'package:meter_readings/pipelines.dart';
@@ -55,6 +56,26 @@ void main() {
   for (final r in sortedBy(valid, byDate, ascending: false).take(3)) {
     print('${r.id} ${r.date.toIso8601String().substring(0, 10)}');
   }
+
+  print('\nНомери лічильників (масковані) і вік показань:');
+  final today = DateTime.now();
+  final seen = <String>{};
+  for (final r in valid.where((r) => seen.add(r.meterNo))) {
+    print(
+      '${r.service.padRight(11)} ${maskMeterNo(r.meterNo)} '
+      'перше показання ${ageInDays(r, now: today)} днів тому',
+    );
+  }
+
+  final electricity = sortedBy(byService(valid, 'electricity'), byDate);
+  final [..., beforeLast, last] = electricity;
+  final wholePeriod = periodBetween(electricity.first, last);
+  final daily = dailyConsumption(last, periodBetween(beforeLast, last));
+  print(
+    '\nЕлектроенергія: між першим і останнім показанням '
+    '${wholePeriod.inDays} днів, середньодобово за останній період '
+    '${daily.toStringAsFixed(2)} кВт·год',
+  );
 
   print('');
   print(buildReport(valid, topCount: 3));
