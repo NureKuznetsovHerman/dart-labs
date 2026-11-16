@@ -22,4 +22,12 @@ void main() {
   print(
     'Той самий лічильник: ${identical(a, b)}, у кеші: ${Meter.cachedCount}',
   );
+
+  final first = MeterReading.fromCsv(rawReadings.first);
+  final twin = MeterReading.fromCsv(rawReadings.first);
+  final set = {first, twin};
+  print(
+    'Однакові показання: == ${first == twin}, '
+    'identical ${identical(first, twin)}, розмір Set: ${set.length}',
+  );
 }

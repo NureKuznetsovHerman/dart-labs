@@ -17,17 +17,32 @@ typedef CsvFields = ({
 });
 
 /// Незмінне показання лічильника.
-class MeterReading extends Entity {
+///
+/// Оголошено первинним конструктором (Dart 3.13): параметри `final`
+/// у заголовку класу одночасно оголошують поля й ініціалізують їх.
+class const MeterReading(
+  super.id,
+
+  /// Дата зняття показання.
+  final DateTime date,
+
+  /// Тип послуги.
+  final ServiceType service,
+
+  /// Заводський номер лічильника.
+  final String meterNo,
+
+  /// Попереднє значення лічильника.
+  final double previous,
+
+  /// Поточне значення лічильника.
+  final double current,
+
+  /// Тариф, грн за одиницю.
+  final double tariff,
+) extends Entity {
   /// Створює показання з уже перевіреними значеннями.
-  const MeterReading(
-    super.id,
-    this.date,
-    this.service,
-    this.meterNo,
-    this.previous,
-    this.current,
-    this.tariff,
-  );
+  this;
 
   /// Розбирає CSV-рядок [line].
   ///
@@ -37,24 +52,6 @@ class MeterReading extends Entity {
 
   MeterReading._fromFields(CsvFields f)
     : this(f.id, f.date, f.service, f.meterNo, f.previous, f.current, f.tariff);
-
-  /// Дата зняття показання.
-  final DateTime date;
-
-  /// Тип послуги.
-  final ServiceType service;
-
-  /// Заводський номер лічильника.
-  final String meterNo;
-
-  /// Попереднє значення лічильника.
-  final double previous;
-
-  /// Поточне значення лічильника.
-  final double current;
-
-  /// Тариф, грн за одиницю.
-  final double tariff;
 
   /// Обсяг спожитого ресурсу.
   double get consumption => current - previous;
@@ -96,6 +93,22 @@ class MeterReading extends Entity {
   }
 
   static final _meterNoPattern = RegExp(r'^[A-Z]{2}-\d{6}$');
+
+  /// Порівняння за значенням: однакові всі поля.
+  @override
+  bool operator ==(Object other) =>
+      other is MeterReading &&
+      other.id == id &&
+      other.date == date &&
+      other.service == service &&
+      other.meterNo == meterNo &&
+      other.previous == previous &&
+      other.current == current &&
+      other.tariff == tariff;
+
+  @override
+  int get hashCode =>
+      Object.hash(id, date, service, meterNo, previous, current, tariff);
 
   @override
   String toString() =>
