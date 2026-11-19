@@ -1,6 +1,7 @@
 import 'package:meter_readings/data.dart';
 import 'package:meter_readings/meter.dart';
 import 'package:meter_readings/meter_reading.dart';
+import 'package:meter_readings/tariff.dart';
 
 /// Точка входу: розбір показань у об'єкти.
 void main() {
@@ -30,4 +31,18 @@ void main() {
     'Однакові показання: == ${first == twin}, '
     'identical ${identical(first, twin)}, розмір Set: ${set.length}',
   );
+
+  const plans = <Tariff>[
+    FlatTariff(4.32),
+    TieredTariff(100, 2.64, 4.32),
+    SubsidizedTariff(4.32, 25),
+    FixedFeeTariff(80, 3.9),
+  ];
+  print('\nВартість ${first.service.format(first.consumption)} за тарифами:');
+  for (final plan in plans) {
+    print(
+      '  ${describeTariff(plan)}: '
+      '${plan.costFor(first.consumption).toStringAsFixed(2)} грн',
+    );
+  }
 }
