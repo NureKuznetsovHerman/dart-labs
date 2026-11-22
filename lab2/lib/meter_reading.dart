@@ -2,7 +2,10 @@
 library;
 
 import 'data.dart';
+import 'dated.dart';
+import 'extensions.dart';
 import 'identifiable.dart';
+import 'meter.dart';
 import 'service_type.dart';
 
 /// Поля, розібрані з CSV-рядка, до створення об'єкта.
@@ -40,7 +43,7 @@ class const MeterReading(
 
   /// Тариф, грн за одиницю.
   final double tariff,
-) extends Entity {
+) extends Entity with Dated {
   /// Створює показання з уже перевіреними значеннями.
   this;
 
@@ -52,6 +55,13 @@ class const MeterReading(
 
   MeterReading._fromFields(CsvFields f)
     : this(f.id, f.date, f.service, f.meterNo, f.previous, f.current, f.tariff);
+
+  @override
+  DateTime get recordedAt => date;
+
+  /// Лічильник, з якого знято показання (спільний об'єкт для всіх показань
+  /// одного лічильника).
+  Meter get meter => Meter(meterNo, service);
 
   /// Обсяг спожитого ресурсу.
   double get consumption => current - previous;
@@ -82,7 +92,7 @@ class const MeterReading(
     final today = now ?? DateTime.now();
     return [
       if (date.isAfter(today)) 'дата показання в майбутньому',
-      if (!_meterNoPattern.hasMatch(meterNo))
+      if (!meter.hasValidSerial)
         'номер лічильника «$meterNo» не відповідає формату XX-000000',
       if (previous < 0) 'попереднє значення від’ємне',
       if (current < previous)
@@ -91,8 +101,6 @@ class const MeterReading(
         'тариф $tariff поза діапазоном (0; ${service.maxTariff}]',
     ];
   }
-
-  static final _meterNoPattern = RegExp(r'^[A-Z]{2}-\d{6}$');
 
   /// Порівняння за значенням: однакові всі поля.
   @override
@@ -112,7 +120,7 @@ class const MeterReading(
 
   @override
   String toString() =>
-      'MeterReading($id, ${date.toIso8601String().substring(0, 10)}, '
+      'MeterReading($id, ${date.isoDate}, '
       '${service.label}, ${service.format(consumption)}, '
       '${cost.toStringAsFixed(2)} грн)';
 }

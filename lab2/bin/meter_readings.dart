@@ -1,6 +1,10 @@
 import 'package:meter_readings/data.dart';
+import 'package:meter_readings/extensions.dart';
 import 'package:meter_readings/meter.dart';
 import 'package:meter_readings/meter_reading.dart';
+import 'package:meter_readings/payment.dart';
+import 'package:meter_readings/repository.dart';
+import 'package:meter_readings/service_type.dart';
 import 'package:meter_readings/tariff.dart';
 
 /// Точка входу: розбір показань у об'єкти.
@@ -45,4 +49,17 @@ void main() {
       '${plan.costFor(first.consumption).toStringAsFixed(2)} грн',
     );
   }
+
+  final repo = Repository<MeterReading>()..addAll(readings);
+  print('\nУ сховищі ${repo.length} показань, R006: ${repo.findById('R006')}');
+  final payment = Payment(
+    'P001',
+    ServiceType.gas,
+    967.94,
+    DateTime(2026, 2, 10),
+  );
+  print('Домішка Dated: ${repo.findById('R003')?.stamp} / ${payment.stamp}');
+  print(
+    'Вартість газу: ${repo.all.forService(ServiceType.gas).totalCost.toStringAsFixed(2)} грн',
+  );
 }
