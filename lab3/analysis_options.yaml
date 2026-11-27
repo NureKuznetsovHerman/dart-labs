@@ -1,0 +1,24 @@
+# Базовий набір правил команди Dart плюс суворіші правила,
+# що відповідають вимогам курсу (розділ 1.2 методичних вказівок).
+include: package:lints/recommended.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    - always_declare_return_types
+    - avoid_dynamic_calls
+    - directives_ordering
+    - discarded_futures
+    - prefer_const_constructors
+    - prefer_const_declarations
+    - prefer_final_locals
+    - prefer_single_quotes
+    - public_member_api_docs
+    - unnecessary_lambdas
+    - unawaited_futures
+    - unnecessary_parenthesis
