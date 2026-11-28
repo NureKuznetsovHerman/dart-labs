@@ -53,6 +53,9 @@ class AsyncRepository<T extends Identifiable> {
   /// Потік подій зміни вмісту (одноразова підписка).
   Stream<RepositoryEvent<T>> get events => _events.stream;
 
+  /// Кількість елементів зараз, без очікування (для діагностики).
+  int get length => _items.length;
+
   /// Повертає елемент за ідентифікатором [id] або `null`.
   Future<T?> load(String id) async {
     await Future<void>.delayed(latency);
