@@ -11,12 +11,26 @@ import 'service_type.dart';
 /// Пауза, протягом якої перевіряється лінивість генератора.
 const lazinessPause = Duration(milliseconds: 200);
 
-/// Перетворює CSV-рядки [lines] на потік показань.
+/// Перетворює CSV-рядки [lines] на потік показань одноразової підписки.
 ///
 /// Пошкоджений рядок стає подією-помилкою [FormatException], але потік
-/// після неї не закривається: `map` передає помилку й іде далі.
-Stream<MeterReading> readingsFromLines(Iterable<String> lines) =>
-    Stream.fromIterable(lines).map(MeterReading.fromCsv);
+/// після неї не закривається. Дані починають надходити лише після
+/// підписки (`onListen`).
+Stream<MeterReading> readingsFromLines(Iterable<String> lines) {
+  final controller = StreamController<MeterReading>();
+  controller.onListen = () {
+    for (final line in lines) {
+      switch (MeterReading.tryParse(line)) {
+        case (reading: final MeterReading r, error: _):
+          controller.add(r);
+        case (reading: null, :final error):
+          controller.addError(FormatException(error ?? 'помилка', line));
+      }
+    }
+    unawaited(controller.close());
+  };
+  return controller.stream;
+}
 
 /// Генератор показань з «трасуванням» початку тіла.
 Stream<MeterReading> tracedReadings(
@@ -105,7 +119,7 @@ Future<void> demoStreamErrors(List<String> lines, Log log) async {
 /// широкомовний потік.
 Future<void> demoSingleVsBroadcast(List<String> lines, Log log) async {
   final single = readingsFromLines(lines);
-  final first = single.listen(null);
+  final first = single.listen(null, onError: (Object _) {});
   try {
     single.listen(null);
   } on StateError catch (e) {
