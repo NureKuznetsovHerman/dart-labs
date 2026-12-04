@@ -1,0 +1,22 @@
+00:00 +0: loading test/async_repository_test.dart
+00:00 +0: test/async_repository_test.dart: AsyncRepository: операції Future save() і load() повертають збережене показання
+00:00 +1: test/heavy_computation_test.dart: Важке обчислення Isolate.run дає той самий результат, що й синхронний виклик
+00:00 +2: test/heavy_computation_test.dart: Важке обчислення Isolate.run дає той самий результат, що й синхронний виклик
+00:00 +3: test/async_repository_test.dart: AsyncRepository: операції Future save() з тим самим id замінює елемент
+00:00 +4: test/async_repository_test.dart: AsyncRepository: операції Future delete() видаляє наявний елемент
+00:00 +5: test/heavy_computation_test.dart: Важке обчислення зміна глобальної змінної в ізоляті не видна в головному
+00:00 +6: test/async_repository_test.dart: AsyncRepository: операції Future delete() відсутнього елемента завершується помилкою
+00:00 +7: test/async_repository_test.dart: AsyncRepository: операції Future delete() відсутнього елемента завершується помилкою
+00:00 +8: test/async_repository_test.dart: AsyncRepository: операції Future без await елемент ще не збережено
+00:00 +9: test/async_repository_test.dart: AsyncRepository: потоки watchAll() видає елементи в порядку додавання
+00:00 +10: test/async_repository_test.dart: AsyncRepository: потоки events: порядок подій додавання, оновлення, видалення
+00:00 +11: test/async_repository_test.dart: AsyncRepository: потоки events: повторна підписка кидає StateError
+00:00 +12: test/async_repository_test.dart: readingsFromLines помилка посередині не закриває потік
+00:00 +13: test/async_repository_test.dart: readingsFromLines конвеєр where/map/take обирає лише потрібне
+00:00 +14: test/model_test.dart: MeterReading fromCsv розбирає коректний рядок
+00:00 +15: test/model_test.dart: MeterReading tryParse повертає опис помилки для пошкоджених рядків
+00:00 +16: test/model_test.dart: MeterReading fromCsv кидає FormatException для пошкодженого рядка
+00:00 +17: test/model_test.dart: MeterReading validate знаходить порушення діапазонів
+00:00 +18: test/model_test.dart: Tariff двоступеневий тариф рахує вартість за ступенями
+00:00 +19: test/model_test.dart: Tariff assess позначає перевищення норми електроенергії
+00:00 +20: All tests passed!

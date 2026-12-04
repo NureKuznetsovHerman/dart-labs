@@ -1,0 +1,6 @@
+Analyzing meter_readings...
+No issues found!
+
+$ dart fix --dry-run
+Computing fixes in meter_readings (dry run)...
+Nothing to fix!
