@@ -61,6 +61,49 @@ class const MeterReading(
   MeterReading._fromFields(CsvFields f)
     : this(f.id, f.date, f.service, f.meterNo, f.previous, f.current, f.tariff);
 
+  /// Створює показання з JSON-об'єкта [json] (результату `jsonDecode`).
+  ///
+  /// Кожне поле приводиться до очікуваного типу явно (`as String`,
+  /// `as num`). Якщо поля немає або тип не той, виникає [TypeError];
+  /// невідома послуга чи некоректна дата дають [FormatException].
+  factory MeterReading.fromJson(Map<String, Object?> json) {
+    final code = json['service'] as String;
+    final dateText = json['date'] as String;
+    return MeterReading(
+      json['id'] as String,
+      parseStrictDate(dateText) ??
+          (throw FormatException('некоректна дата', dateText)),
+      ServiceType.fromCode(code) ??
+          (throw FormatException('невідома послуга', code)),
+      json['meterNo'] as String,
+      (json['previous'] as num).toDouble(),
+      (json['current'] as num).toDouble(),
+      (json['tariff'] as num).toDouble(),
+    );
+  }
+
+  /// Перетворює показання на JSON-сумісну мапу.
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'date': date.isoDate,
+    'service': service.code,
+    'meterNo': meterNo,
+    'previous': previous,
+    'current': current,
+    'tariff': tariff,
+  };
+
+  /// Перетворює показання на CSV-рядок у форматі [MeterReading.fromCsv].
+  String toCsv() => [
+    id,
+    date.isoDate,
+    service.code,
+    meterNo,
+    previous,
+    current,
+    tariff,
+  ].join(fieldSeparator);
+
   @override
   DateTime get recordedAt => date;
 
