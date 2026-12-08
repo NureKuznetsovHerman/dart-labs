@@ -20,6 +20,7 @@ export 'src/model/service_type.dart';
 export 'src/model/tariff.dart';
 export 'src/net/exchange_rates_client.dart';
 export 'src/report/report.dart';
+export 'src/server/api.dart';
 export 'src/storage/async_repository.dart';
 export 'src/storage/csv_importer.dart';
 export 'src/storage/json_file_store.dart';
