@@ -1,0 +1,51 @@
+00:00 +0: loading test/cli_test.dart
+00:00 +0: test/cli_test.dart: Розбір аргументів --help друкує довідку з усіма командами й повертає 0
+00:00 +1: test/cli_test.dart: Розбір аргументів невідома опція → код 64 і повідомлення в stderr
+00:00 +2: test/cli_test.dart: Розбір аргументів опція --service приймає лише відомі послуги
+00:00 +3: test/cli_test.dart: Команди add, потім list --month знаходить показання
+00:00 +4: test/cli_test.dart: Команди add відхиляє некоректне показання з кодом 65
+00:00 +5: test/cli_test.dart: Команди import зберігає коректні рядки й повідомляє про помилки
+00:00 +6: test/cli_test.dart: Команди rates використовує підмінений HTTP-клієнт
+00:00 +7: test/cli_test.dart: Команди rates при помилці сервера → код 69
+00:00 +8: loading test/server_test.dart
+00:00 +8: test/server_test.dart: GET /items фільтрує за послугою та повертає JSON у UTF-8
+00:00 +9: test/server_test.dart: GET /items невідома послуга у фільтрі → 400
+00:00 +10: test/server_test.dart: GET /items/<id> повертає наявне показання
+00:00 +11: test/server_test.dart: GET /items/<id> відсутнє показання → 404 з JSON-помилкою
+00:00 +12: test/server_test.dart: POST /items створює показання → 201 і заголовок location
+00:00 +13: test/server_test.dart: POST /items синтаксично некоректний JSON → 400
+00:00 +14: test/server_test.dart: POST /items бракує полів → 400
+00:00 +15: test/server_test.dart: POST /items показання, що не пройшло перевірку → 400 з переліком причин
+00:00 +16: test/server_test.dart: POST /items наявний id → 409
+00:00 +17: test/server_test.dart: проміжний обробник журналює метод, шлях і код
+00:00 +18: loading test/async_repository_test.dart
+00:00 +18: test/async_repository_test.dart: AsyncRepository: операції Future save() і load() повертають збережене показання
+00:00 +19: test/async_repository_test.dart: AsyncRepository: операції Future load() повертає null для відсутнього id
+00:00 +20: test/async_repository_test.dart: AsyncRepository: операції Future save() з тим самим id замінює елемент
+00:00 +21: test/async_repository_test.dart: AsyncRepository: операції Future delete() видаляє наявний елемент
+00:00 +22: test/async_repository_test.dart: AsyncRepository: операції Future delete() відсутнього елемента завершується помилкою
+00:00 +23: test/async_repository_test.dart: AsyncRepository: операції Future без await елемент ще не збережено
+00:00 +24: test/async_repository_test.dart: AsyncRepository: потоки watchAll() видає елементи в порядку додавання
+00:00 +25: test/async_repository_test.dart: AsyncRepository: потоки events: порядок подій додавання, оновлення, видалення
+00:00 +26: test/async_repository_test.dart: AsyncRepository: потоки events: повторна підписка кидає StateError
+00:00 +27: loading test/storage_test.dart
+00:00 +27: test/storage_test.dart: JSON-серіалізація toJson → fromJson повертає рівний об'єкт
+00:00 +28: test/storage_test.dart: JSON-серіалізація fromJson з полем неправильного типу кидає TypeError
+00:00 +29: test/storage_test.dart: JSON-серіалізація fromJson з невідомою послугою кидає FormatException
+00:00 +30: test/storage_test.dart: JsonFileStore save() і load() зберігають дані у файлі
+00:00 +31: test/storage_test.dart: JsonFileStore load() без файлу повертає порожній список
+00:00 +32: test/storage_test.dart: importCsv читає файл порядково, пропускає коментарі, звітує помилки
+00:00 +33: loading test/rates_client_test.dart
+00:00 +33: test/rates_client_test.dart: ExchangeRatesClient перетворює відповідь API на ExchangeRate
+00:00 +34: test/rates_client_test.dart: ExchangeRatesClient відсутність з'єднання → FailureKind.network
+00:00 +35: test/rates_client_test.dart: ExchangeRatesClient код 503 → FailureKind.httpStatus
+00:00 +36: test/rates_client_test.dart: ExchangeRatesClient HTML замість JSON → FailureKind.badBody
+00:00 +37: test/rates_client_test.dart: ExchangeRatesClient поле неочікуваного типу → FailureKind.badBody
+00:00 +38: loading test/model_test.dart
+00:00 +38: test/model_test.dart: MeterReading fromCsv розбирає коректний рядок
+00:00 +39: test/model_test.dart: MeterReading tryParse повертає опис помилки для пошкоджених рядків
+00:00 +40: test/model_test.dart: MeterReading fromCsv кидає FormatException для пошкодженого рядка
+00:00 +41: test/model_test.dart: MeterReading validate знаходить порушення діапазонів
+00:00 +42: test/model_test.dart: Tariff двоступеневий тариф рахує вартість за ступенями
+00:00 +43: test/model_test.dart: Tariff assess позначає перевищення норми електроенергії
+00:00 +44: All tests passed!
