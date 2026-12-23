@@ -11,7 +11,7 @@ import '../model/exchange_rate.dart';
 
 /// Базова адреса API НБУ (ключ автентифікації не потрібен).
 final nbuBaseUri = Uri.parse(
-  'https://bank.gov.ua/NBUStatService/v1/statdir/exchange',
+  'https://bank.gov.ua/NBUStatService/v1/statdirectory/exchange',
 );
 
 /// Найбільший час очікування відповіді.
